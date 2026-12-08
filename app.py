@@ -4,7 +4,7 @@ Stock Price Scenario Simulator
 Interactive Streamlit app that generates thousands of hypothetical
 future stock price paths using Geometric Brownian Motion.
 
-Optimized for Streamlit Community Cloud to prevent CPU throttling.
+Optimized for Streamlit Community Cloud.
 """
 
 import numpy as np
@@ -25,6 +25,11 @@ from config.settings import (
 # Page config
 # ----------------------------------------------------------------------
 st.set_page_config(page_title=APP_TITLE, page_icon=APP_ICON, layout="wide")
+
+# New Header line for professional look
+st.markdown("### 🟢 SYSTEM LIVE | Monte Carlo Engine: Active")
+st.markdown("---")
+
 st.title(f"{APP_ICON} {APP_TITLE}")
 st.caption(APP_CAPTION)
 
@@ -104,7 +109,6 @@ st.markdown("---")
 # ----------------------------------------------------------------------
 st.subheader("Simulated Price Paths")
 
-# Show only a maximum of 100 paths on the graph to keep browser light
 max_display = min(MAX_DISPLAYED_PATHS, 100, n_paths)
 fig_paths = go.Figure()
 
@@ -145,9 +149,10 @@ fig_paths.update_layout(
     height=520,
     hovermode="x unified",
     legend=dict(orientation="h", y=1.02),
+    template="plotly_white"
 )
 st.plotly_chart(fig_paths, use_container_width=True)
-st.caption(f"Showing {max_display} of {n_paths} simulated paths (Optimized for performance).")
+st.caption(f"Showing {max_display} of {n_paths} simulated paths.")
 
 # ----------------------------------------------------------------------
 # Chart 2: terminal distribution
@@ -172,13 +177,14 @@ fig_hist.update_layout(
     yaxis_title="Frequency",
     height=420,
     showlegend=False,
+    template="plotly_white"
 )
 st.plotly_chart(fig_hist, use_container_width=True)
 
 # ----------------------------------------------------------------------
 # Risk table
 # ----------------------------------------------------------------------
-st.subheader("Risk Metrics")
+st.subheader("🛡️ Define Your Risk™ Analytics")
 
 risk_df = pd.DataFrame({
     "Metric": [
