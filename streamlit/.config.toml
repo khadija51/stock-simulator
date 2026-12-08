@@ -1,9 +1,6 @@
 [theme]
-primaryColor = "#0a66c2"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f5f7fa"
-textColor = "#1f2328"
-font = "sans serif"
-
-[server]
-headless = true
+primaryColor = "#1E3A8A"            # Gehra Neela (Deep Blue) - Buttons aur sliders ke liye
+backgroundColor = "#F8FAFC"         # Halka grey (Off-white) - Aankhon ko thandak dene wala background
+secondaryBackgroundColor = "#E2E8F0" # Sliders aur sidebar ke liye halka neela/grey
+textColor = "#1F2937"               # Gehra sleti (Dark Slate) - Text ko professional dikhane ke liye
+font = "sans serif"                 # Saaf aur modern font
