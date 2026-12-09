@@ -4,7 +4,7 @@ Stock Price Scenario Simulator
 Interactive Streamlit app that generates thousands of hypothetical
 future stock price paths using Geometric Brownian Motion.
 
-Optimized for Streamlit Community Cloud.
+Optimized with Custom Dark UI Cards.
 """
 
 import numpy as np
@@ -26,7 +26,35 @@ from config.settings import (
 # ----------------------------------------------------------------------
 st.set_page_config(page_title=APP_TITLE, page_icon=APP_ICON, layout="wide")
 
-# New Header line for professional look
+# ----------------------------------------------------------------------
+# Custom CSS for Premium Dashboard Cards
+# ----------------------------------------------------------------------
+st.markdown("""
+<style>
+    /* Styling the st.metric to look like dark premium cards */
+    div[data-testid="stMetric"] {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Making the metric value text larger and bolder */
+    div[data-testid="stMetricValue"] {
+        color: #f8fafc;
+        font-weight: 600;
+    }
+    
+    /* Styling the metric label */
+    div[data-testid="stMetricLabel"] {
+        color: #94a3b8;
+        font-size: 1rem;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# Header
 st.markdown("### 🟢 SYSTEM LIVE | Monte Carlo Engine: Active")
 st.markdown("---")
 
@@ -72,7 +100,7 @@ st.sidebar.markdown("**Model:** GBM / Itô process")
 st.sidebar.markdown("**Method:** Monte Carlo (exact discrete solution)")
 
 # ----------------------------------------------------------------------
-# Simulate (Optimized with TTL Cache to prevent memory overload)
+# Simulate (Optimized with TTL Cache)
 # ----------------------------------------------------------------------
 @st.cache_data(ttl=3600, show_spinner=False)
 def run_simulation(S0, mu, sigma, T, steps, n_paths, seed):
@@ -90,7 +118,7 @@ metrics = compute_risk_metrics(terminal, S0, mu, sigma, T, rf)
 analytic_mean = analytical_mean(S0, mu, T)
 analytic_std = analytical_std(S0, mu, sigma, T)
 
-# KPI row
+# KPI row (These will now look like premium cards due to the CSS above)
 c1, c2, c3, c4, c5 = st.columns(5)
 c1.metric(
     "Expected Price E[S_T]",
@@ -149,7 +177,7 @@ fig_paths.update_layout(
     height=520,
     hovermode="x unified",
     legend=dict(orientation="h", y=1.02),
-    template="plotly_white"
+    template="plotly_dark"  # Dark theme for the chart
 )
 st.plotly_chart(fig_paths, use_container_width=True)
 st.caption(f"Showing {max_display} of {n_paths} simulated paths.")
@@ -162,10 +190,10 @@ st.subheader("Distribution of Terminal Prices")
 fig_hist = go.Figure()
 fig_hist.add_trace(go.Histogram(
     x=terminal, nbinsx=80,
-    marker_color="rgba(0,120,255,0.7)",
+    marker_color="rgba(59, 130, 246, 0.7)", # Blue color matching dark theme
     name="Terminal prices",
 ))
-fig_hist.add_vline(x=S0, line_dash="dash", line_color="black",
+fig_hist.add_vline(x=S0, line_dash="dash", line_color="white",
                    annotation_text="S₀", annotation_position="top")
 fig_hist.add_vline(x=metrics["q05"], line_dash="dot", line_color="red",
                    annotation_text="5% VaR", annotation_position="top right")
@@ -177,7 +205,7 @@ fig_hist.update_layout(
     yaxis_title="Frequency",
     height=420,
     showlegend=False,
-    template="plotly_white"
+    template="plotly_dark" # Dark theme for the chart
 )
 st.plotly_chart(fig_hist, use_container_width=True)
 
